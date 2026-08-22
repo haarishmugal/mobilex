@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/* ================================
+   GLOBAL STYLES
+================================ */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+
+  background-color: #ffffff;
+  color: #111827;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Make images responsive */
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Buttons and inputs inherit the website font */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Remove default button appearance */
+button {
+  cursor: pointer;
+}
+
+/* Better link behavior */
+a {
+  text-decoration: none;
+}
+
+/* Prevent horizontal scrolling */
+html,
+body {
+  overflow-x: hidden;
+}
+
+/* Selection */
+::selection {
+  background-color: #2563eb;
+  color: #ffffff;
+}
