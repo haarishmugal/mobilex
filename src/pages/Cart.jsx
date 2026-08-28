@@ -269,12 +269,12 @@ function Cart() {
 
               {/* Checkout */}
 
-              <button
-                type="button"
-                className="w-full rounded-xl bg-gray-950 py-4 text-sm font-black text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-blue-600"
-              >
-                Proceed to Checkout →
-              </button>
+             <Link
+  to="/checkout"
+  className="flex w-full items-center justify-center rounded-xl bg-gray-950 py-4 text-sm font-black text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-blue-600"
+>
+  Proceed to Checkout →
+</Link>
 
 
               {/* Secure */}

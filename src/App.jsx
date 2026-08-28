@@ -5,8 +5,11 @@ import Hero from "./components/Hero.jsx";
 import CategorySection from "./components/CategorySection.jsx";
 import ProductGrid from "./components/ProductGrid.jsx";
 import WhyChooseUs from "./components/WhyChooseUs.jsx";
+
 import ProductDetails from "./pages/ProductDetails.jsx";
 import Cart from "./pages/Cart.jsx";
+import Checkout from "./pages/Checkout.jsx";
+
 import Footer from "./components/Footer.jsx";
 import { CartProvider } from "./context/CartContext.jsx";
 
@@ -20,27 +23,48 @@ function Home() {
     </>
   );
 }
+
 function App() {
   return (
     <CartProvider>
+      {/* ================= NAVBAR ================= */}
       <Navbar />
 
-      <Routes>
-        <Route path="/" element={<Home />} />
+      {/* ================= MAIN CONTENT ================= */}
+      <main className="pt-20">
+        <Routes>
 
-        <Route
-          path="/product/:id"
-          element={<ProductDetails />}
-        />
+          {/* HOME */}
+          <Route
+            path="/"
+            element={<Home />}
+          />
 
-        <Route
-          path="/cart"
-          element={<Cart />}
-        />
-      </Routes>
+          {/* PRODUCT DETAILS */}
+          <Route
+            path="/product/:id"
+            element={<ProductDetails />}
+          />
 
+          {/* CART */}
+          <Route
+            path="/cart"
+            element={<Cart />}
+          />
+
+          {/* CHECKOUT */}
+          <Route
+            path="/checkout"
+            element={<Checkout />}
+          />
+
+        </Routes>
+      </main>
+
+      {/* ================= FOOTER ================= */}
       <Footer />
     </CartProvider>
   );
 }
+
 export default App;

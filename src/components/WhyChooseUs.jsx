@@ -1,142 +1,130 @@
+import Reveal from "./Reveal.jsx";
+
 function WhyChooseUs() {
   const features = [
     {
-      icon: "🚚",
-      title: "Fast Delivery",
-      description:
-        "Get your mobile accessories delivered quickly and safely across India.",
-    },
-    {
-      icon: "🛡️",
+      icon: "✓",
       title: "Premium Quality",
       description:
-        "We carefully select reliable products that are made for everyday use.",
+        "We carefully select high-quality mobile accessories built to last.",
     },
     {
-      icon: "💰",
-      title: "Best Prices",
+      icon: "⚡",
+      title: "Fast Delivery",
       description:
-        "Enjoy competitive prices without compromising on product quality.",
+        "Get your favorite accessories delivered quickly and safely.",
     },
     {
-      icon: "🔒",
-      title: "Secure Shopping",
+      icon: "↻",
+      title: "Easy Returns",
       description:
-        "Your shopping experience is designed to be simple, safe and reliable.",
+        "Not satisfied? Enjoy a simple and hassle-free return experience.",
+    },
+    {
+      icon: "♡",
+      title: "Customer First",
+      description:
+        "Your satisfaction is our priority. We're always here to help.",
     },
   ];
 
   return (
     <section
       id="about"
-      className="bg-white px-4 py-20 sm:px-6 lg:px-8"
+      className="relative overflow-hidden bg-white px-4 py-20 sm:py-24 lg:px-8"
     >
-      <div className="mx-auto max-w-7xl">
+      {/* Background Decorations */}
 
-        {/* Heading */}
+      <div className="pointer-events-none absolute -left-40 top-20 h-80 w-80 rounded-full bg-[#f7f5f0] blur-3xl" />
 
-        <div className="mx-auto max-w-2xl text-center">
+      <div className="pointer-events-none absolute -right-40 bottom-10 h-96 w-96 rounded-full bg-[#ebe8e1] opacity-70 blur-3xl" />
 
-          <p className="text-sm font-black uppercase tracking-[0.2em] text-blue-600">
-            Why Choose Us
-          </p>
+      <div className="relative mx-auto max-w-7xl">
 
-          <h2 className="mt-3 text-3xl font-black tracking-tight text-gray-950 sm:text-4xl">
-            Everything You Need.
-            <span className="block text-blue-600">
-              Nothing You Don't.
+        {/* ================= HEADING ================= */}
+
+        <Reveal className="mx-auto mb-14 max-w-2xl text-center">
+
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-black/10 bg-[#f7f5f0] px-5 py-2.5 shadow-sm">
+            <span className="h-2 w-2 rounded-full bg-[#171717]" />
+
+            <span className="text-xs font-bold uppercase tracking-[0.18em] text-gray-600">
+              Why Choose Us
             </span>
+          </div>
+
+          <h2 className="font-serif text-4xl font-bold tracking-tight text-[#171717] sm:text-5xl lg:text-6xl">
+            Built Around{" "}
+            <span className="italic">You.</span>
           </h2>
 
-          <p className="mt-4 leading-7 text-gray-500">
-            We make it easy to find quality mobile accessories
-            at prices you'll love.
+          <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-gray-600 sm:text-base">
+            Everything we do is focused on giving you a better mobile
+            accessory shopping experience.
           </p>
 
-        </div>
+        </Reveal>
 
 
-        {/* Feature Cards */}
+        {/* ================= FEATURES ================= */}
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
 
-          {features.map((feature) => (
-            <div
+          {features.map((feature, index) => (
+
+            <Reveal
               key={feature.title}
-              className="group rounded-2xl border border-gray-100 bg-gray-50 p-6 transition duration-300 hover:-translate-y-2 hover:border-blue-100 hover:bg-white hover:shadow-xl"
+              className="h-full"
+              delay={index * 100}
             >
 
-              {/* Icon */}
+              <div className="group h-full rounded-[1.5rem] border border-black/5 bg-[#f7f5f0] p-7 transition-all duration-500 hover:-translate-y-2 hover:bg-white hover:shadow-[0_25px_60px_rgba(0,0,0,0.10)]">
 
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-2xl shadow-sm transition duration-300 group-hover:scale-110 group-hover:bg-blue-50">
-                {feature.icon}
+                {/* Icon */}
+
+                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#171717] text-xl text-white transition-all duration-500 group-hover:scale-110 group-hover:rotate-6">
+                  {feature.icon}
+                </div>
+
+                {/* Title */}
+
+                <h3 className="mt-6 font-serif text-xl font-bold text-[#171717]">
+                  {feature.title}
+                </h3>
+
+                {/* Description */}
+
+                <p className="mt-3 text-sm leading-6 text-gray-500">
+                  {feature.description}
+                </p>
+
               </div>
 
+            </Reveal>
 
-              {/* Title */}
-
-              <h3 className="mt-5 text-lg font-black text-gray-900 group-hover:text-blue-600">
-                {feature.title}
-              </h3>
-
-
-              {/* Description */}
-
-              <p className="mt-2 text-sm leading-6 text-gray-500">
-                {feature.description}
-              </p>
-
-            </div>
           ))}
 
         </div>
 
 
-        {/* Bottom Banner */}
+        {/* ================= BOTTOM STATEMENT ================= */}
 
-        <div className="mt-10 overflow-hidden rounded-3xl bg-gray-950">
+        <Reveal className="mt-12">
 
-          <div className="relative px-6 py-10 sm:px-10 lg:px-14">
+          <div className="rounded-[2rem] bg-[#171717] px-6 py-10 text-center text-white shadow-[0_25px_70px_rgba(0,0,0,0.15)] sm:px-10">
 
-            {/* Background decoration */}
+            <h3 className="font-serif text-2xl font-bold sm:text-3xl">
+              Your Mobile. Your Style.
+            </h3>
 
-            <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-blue-600/20 blur-3xl" />
-
-            <div className="pointer-events-none absolute -bottom-20 -left-20 h-56 w-56 rounded-full bg-blue-600/10 blur-3xl" />
-
-
-            <div className="relative flex flex-col items-center justify-between gap-6 text-center md:flex-row md:text-left">
-
-              <div>
-
-                <p className="text-sm font-bold uppercase tracking-widest text-blue-400">
-                  MobileX
-                </p>
-
-                <h3 className="mt-2 text-2xl font-black text-white sm:text-3xl">
-                  Upgrade your mobile experience.
-                </h3>
-
-                <p className="mt-2 max-w-xl text-sm leading-6 text-gray-400">
-                  Discover cases, chargers, cables, audio products
-                  and more — all in one place.
-                </p>
-
-              </div>
-
-
-              <a
-                href="#products"
-                className="shrink-0 rounded-xl bg-white px-6 py-3 text-sm font-black text-gray-950 transition duration-300 hover:-translate-y-1 hover:bg-blue-600 hover:text-white"
-              >
-                Shop Products →
-              </a>
-
-            </div>
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-gray-400">
+              Discover accessories that combine style, functionality and
+              quality to make every day better.
+            </p>
 
           </div>
 
-        </div>
+        </Reveal>
 
       </div>
     </section>

@@ -3,7 +3,10 @@ import { createContext, useContext, useEffect, useState } from "react";
 const CartContext = createContext();
 
 export function CartProvider({ children }) {
-  // Load cart from localStorage when website starts
+  // ==========================================
+  // LOAD CART FROM LOCAL STORAGE
+  // ==========================================
+
   const [cartItems, setCartItems] = useState(() => {
     try {
       const savedCart = localStorage.getItem("mobileCart");
@@ -15,7 +18,10 @@ export function CartProvider({ children }) {
     }
   });
 
-  // Save cart whenever cartItems changes
+  // ==========================================
+  // SAVE CART TO LOCAL STORAGE
+  // ==========================================
+
   useEffect(() => {
     localStorage.setItem(
       "mobileCart",
@@ -103,6 +109,14 @@ export function CartProvider({ children }) {
   };
 
   // ==========================================
+  // CLEAR CART
+  // ==========================================
+
+  const clearCart = () => {
+    setCartItems([]);
+  };
+
+  // ==========================================
   // CART COUNT
   // ==========================================
 
@@ -121,6 +135,10 @@ export function CartProvider({ children }) {
     0
   );
 
+  // ==========================================
+  // PROVIDER
+  // ==========================================
+
   return (
     <CartContext.Provider
       value={{
@@ -129,6 +147,7 @@ export function CartProvider({ children }) {
         removeFromCart,
         increaseQuantity,
         decreaseQuantity,
+        clearCart,
         cartCount,
         cartTotal,
       }}
