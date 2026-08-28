@@ -4,44 +4,50 @@ const categories = [
   {
     id: 1,
     name: "Phone Cases",
-    icon: "📱",
     description: "Stylish & protective",
     count: "120+ Products",
+    image:
+      "https://images.unsplash.com/photo-1601593346740-925612772716?w=900&q=85",
   },
   {
     id: 2,
     name: "Audio",
-    icon: "🎧",
     description: "Earbuds & headphones",
     count: "80+ Products",
+    image:
+      "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=900&q=85",
   },
   {
     id: 3,
     name: "Chargers",
-    icon: "⚡",
     description: "Fast charging",
     count: "65+ Products",
+    image:
+      "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=900&q=85",
   },
   {
     id: 4,
     name: "Power Banks",
-    icon: "🔋",
     description: "Power anywhere",
     count: "45+ Products",
+    image:
+      "https://images.unsplash.com/photo-1609592424277-8c7d6a5e9c7d?w=900&q=85",
   },
   {
     id: 5,
     name: "Cables",
-    icon: "🔗",
     description: "Strong & durable",
     count: "70+ Products",
+    image:
+      "https://images.unsplash.com/photo-1625842268584-8f3296236761?w=900&q=85",
   },
   {
     id: 6,
     name: "Screen Protectors",
-    icon: "🛡️",
     description: "Protect your screen",
     count: "55+ Products",
+    image:
+      "https://images.unsplash.com/photo-1556656793-08538906a9f8?w=900&q=85",
   },
 ];
 
@@ -49,7 +55,7 @@ function CategorySection() {
   return (
     <section
       id="categories"
-      className="relative overflow-hidden bg-[#f7f5f0] px-4 py-20 sm:py-24 lg:px-8"
+      className="relative overflow-hidden bg-[#f7f5f0] px-4 py-16 sm:py-20 lg:px-8 lg:py-24"
     >
       {/* =====================================================
           BACKGROUND DECORATIONS
@@ -71,14 +77,14 @@ function CategorySection() {
             SECTION HEADER
         ================================================= */}
 
-        <div className="mx-auto mb-14 max-w-2xl text-center">
+        <Reveal className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
 
-          {/* Small Label */}
+          {/* Label */}
 
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/80 px-5 py-2.5 shadow-sm backdrop-blur-sm">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/80 px-4 py-2 shadow-sm backdrop-blur-sm sm:px-5 sm:py-2.5">
             <span className="h-2 w-2 rounded-full bg-[#171717]" />
 
-            <span className="text-xs font-bold uppercase tracking-[0.18em] text-gray-600">
+            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-gray-600 sm:text-xs">
               Explore Our Store
             </span>
           </div>
@@ -103,128 +109,156 @@ function CategorySection() {
             power your mobile devices.
           </p>
 
-        </div>
+        </Reveal>
+
 
         {/* =================================================
             CATEGORY GRID
         ================================================= */}
 
-        <Reveal className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6 lg:gap-5">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-5 md:grid-cols-3 lg:grid-cols-6 lg:gap-5">
 
-          {categories.map((category) => (
-            <button
+          {categories.map((category, index) => (
+
+            <Reveal
               key={category.id}
-              type="button"
-              className="group relative overflow-hidden rounded-[1.5rem] border border-black/5 bg-white p-5 text-center shadow-sm transition-all duration-500 hover:-translate-y-2 hover:border-black/10 hover:shadow-[0_25px_60px_rgba(0,0,0,0.10)] sm:p-6"
+              delay={index * 80}
+              className="h-full"
             >
 
-              {/* =================================================
-                  HOVER BACKGROUND
-              ================================================= */}
+              <button
+                type="button"
+                className="group relative flex h-full min-h-[220px] w-full overflow-hidden rounded-[1.5rem] border border-white/50 bg-[#171717] text-left shadow-[0_10px_35px_rgba(0,0,0,0.08)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_25px_60px_rgba(0,0,0,0.16)] sm:min-h-[260px]"
+              >
 
-              <div className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-[#f1eee7] opacity-0 transition-all duration-500 group-hover:scale-150 group-hover:opacity-100" />
+                {/* =================================================
+                    CATEGORY IMAGE
+                ================================================= */}
 
-              {/* =================================================
-                  ICON
-              ================================================= */}
+                <img
+                  src={category.image}
+                  alt={category.name}
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                />
 
-              <div className="relative mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#f7f5f0] text-3xl shadow-sm transition-all duration-500 group-hover:scale-110 group-hover:-rotate-3 group-hover:bg-[#171717] group-hover:shadow-lg">
 
-                <span className="transition-all duration-500 group-hover:scale-110 group-hover:grayscale">
-                  {category.icon}
-                </span>
+                {/* =================================================
+                    IMAGE OVERLAY
+                ================================================= */}
 
-              </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/5 transition-all duration-500 group-hover:from-black/90 group-hover:via-black/40" />
 
-              {/* =================================================
-                  CATEGORY NAME
-              ================================================= */}
 
-              <h3 className="relative font-serif text-base font-bold text-[#171717] transition-colors duration-300 group-hover:text-gray-600 sm:text-lg">
-                {category.name}
-              </h3>
+                {/* =================================================
+                    TOP ARROW
+                ================================================= */}
 
-              {/* =================================================
-                  DESCRIPTION
-              ================================================= */}
+                <div className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-sm text-[#171717] shadow-lg backdrop-blur-sm transition-all duration-500 group-hover:scale-110 group-hover:bg-[#171717] group-hover:text-white sm:right-4 sm:top-4 sm:h-9 sm:w-9">
+                  ↗
+                </div>
 
-              <p className="relative mt-2 text-xs leading-5 text-gray-500">
-                {category.description}
-              </p>
 
-              {/* =================================================
-                  PRODUCT COUNT
-              ================================================= */}
+                {/* =================================================
+                    CATEGORY CONTENT
+                ================================================= */}
 
-              <div className="relative mt-5 border-t border-black/5 pt-4">
+                <div className="relative z-10 mt-auto w-full p-4 sm:p-5">
 
-                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-gray-400 transition-colors duration-300 group-hover:text-[#171717]">
-                  {category.count}
-                </p>
+                  {/* Small label */}
 
-              </div>
+                  <p className="text-[8px] font-bold uppercase tracking-[0.2em] text-white/60 sm:text-[9px]">
+                    Collection
+                  </p>
 
-              {/* =================================================
-                  ARROW
-              ================================================= */}
 
-              <div className="relative mt-4 flex justify-center">
+                  {/* Name */}
 
-                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-black/10 bg-white text-sm text-gray-400 transition-all duration-300 group-hover:translate-x-1 group-hover:border-[#171717] group-hover:bg-[#171717] group-hover:text-white">
-                  →
-                </span>
+                  <h3 className="mt-1 font-serif text-lg font-bold leading-tight text-white sm:text-xl">
+                    {category.name}
+                  </h3>
 
-              </div>
 
-            </button>
+                  {/* Description */}
+
+                  <p className="mt-1 text-[10px] leading-4 text-white/70 sm:text-xs">
+                    {category.description}
+                  </p>
+
+
+                  {/* Product Count */}
+
+                  <div className="mt-3 flex items-center justify-between border-t border-white/20 pt-3">
+
+                    <span className="text-[8px] font-bold uppercase tracking-[0.12em] text-white/60 sm:text-[9px]">
+                      {category.count}
+                    </span>
+
+                    <span className="translate-x-0 text-xs text-white/60 transition-transform duration-300 group-hover:translate-x-1">
+                      →
+                    </span>
+
+                  </div>
+
+                </div>
+
+              </button>
+
+            </Reveal>
+
           ))}
 
-        </Reveal>
+        </div>
+
 
         {/* =================================================
             BOTTOM FEATURE
         ================================================= */}
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-5 rounded-[1.5rem] border border-black/5 bg-white px-6 py-6 shadow-sm transition-all duration-300 hover:shadow-lg sm:flex-row sm:px-8">
+        <Reveal className="mt-10 sm:mt-14">
 
-          {/* Left */}
+          <div className="flex flex-col items-center justify-between gap-5 rounded-[1.5rem] border border-black/5 bg-white px-5 py-5 shadow-sm transition-all duration-300 hover:shadow-lg sm:flex-row sm:px-8 sm:py-6">
 
-          <div className="flex items-center gap-4">
+            {/* Left */}
 
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#171717] text-lg text-white transition-transform duration-300 hover:scale-110">
-              ✦
+            <div className="flex items-center gap-4">
+
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#171717] text-lg text-white transition-transform duration-300 hover:scale-110">
+                ✦
+              </div>
+
+              <div>
+
+                <p className="font-serif text-sm font-bold text-[#171717] sm:text-lg">
+                  Quality Accessories For Every Device
+                </p>
+
+                <p className="mt-1 text-[10px] text-gray-500 sm:text-sm">
+                  Carefully selected products at great prices.
+                </p>
+
+              </div>
+
             </div>
 
-            <div>
 
-              <p className="font-serif text-base font-bold text-[#171717] sm:text-lg">
-                Quality Accessories For Every Device
-              </p>
+            {/* Button */}
 
-              <p className="mt-1 text-xs text-gray-500 sm:text-sm">
-                Carefully selected products at great prices.
-              </p>
+            <a
+              href="#products"
+              className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#171717] px-6 py-3.5 text-xs font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#333333] hover:shadow-xl sm:w-auto"
+            >
+              <span>
+                View All Products
+              </span>
 
-            </div>
+              <span className="transition-transform duration-300 group-hover:translate-x-2">
+                →
+              </span>
+            </a>
 
           </div>
 
-          {/* Button */}
-
-          <a
-            href="#products"
-            className="group inline-flex items-center gap-3 rounded-full bg-[#171717] px-6 py-3.5 text-xs font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#333333] hover:shadow-xl"
-          >
-            <span>
-              View All Products
-            </span>
-
-            <span className="transition-transform duration-300 group-hover:translate-x-2">
-              →
-            </span>
-          </a>
-
-        </div>
+        </Reveal>
 
       </div>
     </section>

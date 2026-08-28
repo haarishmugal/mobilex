@@ -24,7 +24,7 @@ function ProductDetails() {
             Product Not Found
           </h1>
 
-          <p className="mt-3 text-gray-500">
+          <p className="mt-3 text-sm text-gray-500">
             We couldn't find product #{id}.
           </p>
 
@@ -55,9 +55,11 @@ function ProductDetails() {
   };
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#f7f5f0] px-4 py-10 sm:py-14 lg:px-8">
+    <main className="relative min-h-screen overflow-hidden bg-[#f7f5f0] px-4 py-8 sm:py-12 lg:px-8">
 
-      {/* ================= BACKGROUND ================= */}
+      {/* =====================================================
+          BACKGROUND DECORATIONS
+      ===================================================== */}
 
       <div className="pointer-events-none absolute -left-40 top-40 h-80 w-80 rounded-full bg-[#ebe8e1] opacity-70 blur-3xl" />
 
@@ -65,13 +67,15 @@ function ProductDetails() {
 
       <div className="relative mx-auto max-w-7xl">
 
-        {/* ================= BACK ================= */}
+        {/* =====================================================
+            BACK BUTTON
+        ===================================================== */}
 
         <Reveal>
 
           <Link
             to="/"
-            className="mb-8 inline-flex items-center gap-2 rounded-full border border-black/5 bg-white px-5 py-2.5 text-sm font-bold text-gray-500 shadow-sm transition-all duration-300 hover:-translate-x-1 hover:text-[#171717]"
+            className="mb-6 inline-flex items-center gap-2 rounded-full border border-black/5 bg-white px-4 py-2.5 text-xs font-bold text-gray-500 shadow-sm transition-all duration-300 hover:-translate-x-1 hover:text-[#171717] sm:mb-8 sm:px-5 sm:py-2.5 sm:text-sm"
           >
             ← Back to Products
           </Link>
@@ -79,241 +83,268 @@ function ProductDetails() {
         </Reveal>
 
 
-        {/* ================= PRODUCT ================= */}
+        {/* =====================================================
+            PRODUCT CONTAINER
+        ===================================================== */}
 
-        <div className="grid overflow-hidden rounded-[2rem] border border-black/5 bg-white shadow-[0_25px_70px_rgba(0,0,0,0.08)] lg:grid-cols-2">
+        <div className="overflow-hidden rounded-[1.5rem] border border-black/5 bg-white shadow-[0_20px_60px_rgba(0,0,0,0.07)] sm:rounded-[2rem]">
 
-          {/* ================= IMAGE ================= */}
-
-          <Reveal className="h-full">
-
-            <div className="relative h-full bg-[#ebe8e1] p-4 sm:p-8 lg:p-10">
-
-              <div className="relative h-full overflow-hidden rounded-[1.5rem] bg-white">
-
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  className="h-[400px] w-full object-cover transition-transform duration-700 hover:scale-105 sm:h-[520px] lg:h-[650px]"
-                />
-
-                {/* IMAGE OVERLAY */}
-
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent" />
-
-                {/* DISCOUNT */}
-
-                {discount > 0 && (
-                  <div className="absolute left-5 top-5 rounded-full bg-[#171717] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-lg">
-                    {discount}% Off
-                  </div>
-                )}
-
-              </div>
-
-            </div>
-
-          </Reveal>
+          <div className="grid lg:grid-cols-2">
 
 
-          {/* ================= DETAILS ================= */}
+            {/* =================================================
+                PRODUCT IMAGE
+            ================================================= */}
 
-          <Reveal
-            className="flex h-full flex-col justify-center"
-            delay={150}
-          >
+            <Reveal className="h-full">
 
-            <div className="p-6 sm:p-10 lg:p-14">
+              <div className="relative bg-[#ebe8e1] p-3 sm:p-6 lg:p-10">
 
-              {/* CATEGORY */}
+                <div className="relative overflow-hidden rounded-[1.25rem] bg-white sm:rounded-[1.5rem]">
 
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400">
-                {product.category}
-              </p>
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="h-[300px] w-full object-cover transition-transform duration-700 hover:scale-105 sm:h-[450px] lg:h-[600px]"
+                  />
 
+                  {/* Image Overlay */}
 
-              {/* NAME */}
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent" />
 
-              <h1 className="mt-3 font-serif text-3xl font-bold leading-tight tracking-tight text-[#171717] sm:text-4xl lg:text-5xl">
-                {product.name}
-              </h1>
+                  {/* Discount */}
 
-
-              {/* RATING */}
-
-              <div className="mt-5 flex flex-wrap items-center gap-3">
-
-                <div className="flex items-center gap-2 rounded-full bg-[#f7f5f0] px-3.5 py-2">
-
-                  <span className="text-yellow-500">
-                    ★
-                  </span>
-
-                  <span className="text-sm font-bold text-[#171717]">
-                    {product.rating}
-                  </span>
+                  {discount > 0 && (
+                    <div className="absolute left-4 top-4 rounded-full bg-[#171717] px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-white shadow-lg sm:left-5 sm:top-5 sm:px-4 sm:py-2 sm:text-xs">
+                      {discount}% Off
+                    </div>
+                  )}
 
                 </div>
 
-                <span className="text-sm text-gray-400">
-                  {product.reviews} customer reviews
-                </span>
-
               </div>
 
-
-              {/* PRICE */}
-
-              <div className="mt-7 flex flex-wrap items-end gap-4">
-
-                <span className="font-serif text-4xl font-bold tracking-tight text-[#171717]">
-                  ₹{product.price.toLocaleString("en-IN")}
-                </span>
-
-                {product.oldPrice && (
-                  <span className="pb-1 text-lg text-gray-400 line-through">
-                    ₹{product.oldPrice.toLocaleString("en-IN")}
-                  </span>
-                )}
-
-                {discount > 0 && (
-                  <span className="rounded-full bg-[#f7f5f0] px-3 py-1.5 text-xs font-bold text-gray-600">
-                    Save {discount}%
-                  </span>
-                )}
-
-              </div>
+            </Reveal>
 
 
-              {/* DIVIDER */}
+            {/* =================================================
+                PRODUCT DETAILS
+            ================================================= */}
 
-              <div className="my-7 h-px bg-black/5" />
+            <Reveal
+              className="flex h-full flex-col justify-center"
+              delay={150}
+            >
 
+              <div className="p-5 sm:p-8 lg:p-14">
 
-              {/* DESCRIPTION */}
+                {/* Category */}
 
-              <div>
-
-                <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-[#171717]">
-                  Product Description
-                </h2>
-
-                <p className="mt-3 max-w-xl text-sm leading-7 text-gray-500 sm:text-base">
-                  Get the best experience with our{" "}
-                  <strong className="text-[#171717]">
-                    {product.name}
-                  </strong>
-                  . This premium mobile accessory is designed
-                  for everyday use with excellent quality,
-                  durability and modern design.
+                <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-gray-400 sm:text-[10px]">
+                  {product.category}
                 </p>
 
-              </div>
+
+                {/* Product Name */}
+
+                <h1 className="mt-2 font-serif text-2xl font-bold leading-tight tracking-tight text-[#171717] sm:mt-3 sm:text-4xl lg:text-5xl">
+                  {product.name}
+                </h1>
 
 
-              {/* ================= FEATURES ================= */}
+                {/* Rating */}
 
-              <div className="mt-7 grid grid-cols-2 gap-3">
+                <div className="mt-4 flex flex-wrap items-center gap-2 sm:mt-5 sm:gap-3">
 
-                <div className="group rounded-xl border border-black/5 bg-[#f7f5f0] p-4 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-md">
-                  <div className="text-xl transition-transform duration-300 group-hover:scale-110">
-                    ✓
+                  <div className="flex items-center gap-2 rounded-full bg-[#f7f5f0] px-3 py-2">
+
+                    <span className="text-yellow-500">
+                      ★
+                    </span>
+
+                    <span className="text-xs font-bold text-[#171717] sm:text-sm">
+                      {product.rating}
+                    </span>
+
                   </div>
 
-                  <p className="mt-2 text-sm font-bold text-[#171717]">
-                    Premium Quality
-                  </p>
-                </div>
-
-
-                <div className="group rounded-xl border border-black/5 bg-[#f7f5f0] p-4 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-md">
-                  <div className="text-xl transition-transform duration-300 group-hover:scale-110">
-                    🚚
-                  </div>
-
-                  <p className="mt-2 text-sm font-bold text-[#171717]">
-                    Fast Delivery
-                  </p>
-                </div>
-
-
-                <div className="group rounded-xl border border-black/5 bg-[#f7f5f0] p-4 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-md">
-                  <div className="text-xl transition-transform duration-300 group-hover:scale-110">
-                    🔒
-                  </div>
-
-                  <p className="mt-2 text-sm font-bold text-[#171717]">
-                    Secure Payment
-                  </p>
-                </div>
-
-
-                <div className="group rounded-xl border border-black/5 bg-[#f7f5f0] p-4 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-md">
-                  <div className="text-xl transition-transform duration-300 group-hover:scale-110">
-                    ↩️
-                  </div>
-
-                  <p className="mt-2 text-sm font-bold text-[#171717]">
-                    Easy Returns
-                  </p>
-                </div>
-
-              </div>
-
-
-              {/* ================= ADD TO CART ================= */}
-
-              <button
-                type="button"
-                onClick={handleAddToCart}
-                className="group mt-8 flex w-full items-center justify-center gap-3 rounded-xl bg-[#171717] py-4 text-sm font-bold uppercase tracking-wider text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#333333] hover:shadow-xl"
-              >
-
-                <span className="text-lg transition-transform duration-300 group-hover:scale-110">
-                  🛒
-                </span>
-
-                <span>
-                  Add to Cart
-                </span>
-
-                <span className="text-lg opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100">
-                  →
-                </span>
-
-              </button>
-
-
-              {/* ================= VIEW CART ================= */}
-
-              <Link
-                to="/cart"
-                className="mt-3 flex w-full items-center justify-center rounded-xl border border-black/10 bg-white py-4 text-sm font-bold text-[#171717] transition-all duration-300 hover:-translate-y-0.5 hover:border-black/20 hover:shadow-md"
-              >
-                View Shopping Cart →
-              </Link>
-
-
-              {/* ================= DELIVERY ================= */}
-
-              <div className="mt-6 rounded-xl border border-black/5 bg-[#f7f5f0] p-4">
-
-                <div className="flex gap-3">
-
-                  <span className="text-lg">
-                    📦
+                  <span className="text-xs text-gray-400 sm:text-sm">
+                    {product.reviews} customer reviews
                   </span>
 
-                  <div>
+                </div>
 
-                    <p className="text-sm font-bold text-[#171717]">
-                      Fast & Reliable Delivery
+
+                {/* Price */}
+
+                <div className="mt-5 flex flex-wrap items-end gap-3 sm:mt-7 sm:gap-4">
+
+                  <span className="font-serif text-3xl font-bold tracking-tight text-[#171717] sm:text-4xl">
+                    ₹{product.price.toLocaleString("en-IN")}
+                  </span>
+
+                  {product.oldPrice && (
+                    <span className="pb-0.5 text-base text-gray-400 line-through sm:pb-1 sm:text-lg">
+                      ₹{product.oldPrice.toLocaleString("en-IN")}
+                    </span>
+                  )}
+
+                  {discount > 0 && (
+                    <span className="rounded-full bg-[#f7f5f0] px-2.5 py-1 text-[10px] font-bold text-gray-600 sm:px-3 sm:py-1.5 sm:text-xs">
+                      Save {discount}%
+                    </span>
+                  )}
+
+                </div>
+
+
+                {/* Divider */}
+
+                <div className="my-5 h-px bg-black/5 sm:my-7" />
+
+
+                {/* Description */}
+
+                <div>
+
+                  <h2 className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#171717] sm:text-xs">
+                    Product Description
+                  </h2>
+
+                  <p className="mt-2 text-xs leading-6 text-gray-500 sm:mt-3 sm:text-sm sm:leading-7">
+                    Get the best experience with our{" "}
+                    <strong className="text-[#171717]">
+                      {product.name}
+                    </strong>
+                    . This premium mobile accessory is designed
+                    for everyday use with excellent quality,
+                    durability and modern design.
+                  </p>
+
+                </div>
+
+
+                {/* =================================================
+                    FEATURES
+                ================================================= */}
+
+                <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-7 sm:gap-3">
+
+                  <div className="group rounded-xl border border-black/5 bg-[#f7f5f0] p-3 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-md sm:p-4">
+
+                    <div className="text-lg transition-transform duration-300 group-hover:scale-110">
+                      ✓
+                    </div>
+
+                    <p className="mt-1.5 text-xs font-bold text-[#171717] sm:mt-2 sm:text-sm">
+                      Premium Quality
                     </p>
 
-                    <p className="mt-1 text-xs leading-5 text-gray-500">
-                      We deliver across India with secure
-                      packaging and reliable shipping.
+                  </div>
+
+
+                  <div className="group rounded-xl border border-black/5 bg-[#f7f5f0] p-3 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-md sm:p-4">
+
+                    <div className="text-lg transition-transform duration-300 group-hover:scale-110">
+                      🚚
+                    </div>
+
+                    <p className="mt-1.5 text-xs font-bold text-[#171717] sm:mt-2 sm:text-sm">
+                      Fast Delivery
                     </p>
+
+                  </div>
+
+
+                  <div className="group rounded-xl border border-black/5 bg-[#f7f5f0] p-3 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-md sm:p-4">
+
+                    <div className="text-lg transition-transform duration-300 group-hover:scale-110">
+                      🔒
+                    </div>
+
+                    <p className="mt-1.5 text-xs font-bold text-[#171717] sm:mt-2 sm:text-sm">
+                      Secure Payment
+                    </p>
+
+                  </div>
+
+
+                  <div className="group rounded-xl border border-black/5 bg-[#f7f5f0] p-3 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-md sm:p-4">
+
+                    <div className="text-lg transition-transform duration-300 group-hover:scale-110">
+                      ↩️
+                    </div>
+
+                    <p className="mt-1.5 text-xs font-bold text-[#171717] sm:mt-2 sm:text-sm">
+                      Easy Returns
+                    </p>
+
+                  </div>
+
+                </div>
+
+
+                {/* =================================================
+                    ADD TO CART
+                ================================================= */}
+
+                <button
+                  type="button"
+                  onClick={handleAddToCart}
+                  className="group mt-6 flex w-full items-center justify-center gap-3 rounded-xl bg-[#171717] py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#333333] hover:shadow-xl sm:mt-8 sm:py-4 sm:text-sm"
+                >
+
+                  <span className="text-lg transition-transform duration-300 group-hover:scale-110">
+                    🛒
+                  </span>
+
+                  <span>
+                    Add to Cart
+                  </span>
+
+                  <span className="text-lg opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100">
+                    →
+                  </span>
+
+                </button>
+
+
+                {/* =================================================
+                    VIEW CART
+                ================================================= */}
+
+                <Link
+                  to="/cart"
+                  className="mt-2.5 flex w-full items-center justify-center rounded-xl border border-black/10 bg-white py-3.5 text-xs font-bold text-[#171717] transition-all duration-300 hover:-translate-y-0.5 hover:border-black/20 hover:shadow-md sm:mt-3 sm:py-4 sm:text-sm"
+                >
+                  View Shopping Cart →
+                </Link>
+
+
+                {/* =================================================
+                    DELIVERY INFO
+                ================================================= */}
+
+                <div className="mt-4 rounded-xl border border-black/5 bg-[#f7f5f0] p-3 sm:mt-6 sm:p-4">
+
+                  <div className="flex gap-3">
+
+                    <span className="text-lg">
+                      📦
+                    </span>
+
+                    <div>
+
+                      <p className="text-xs font-bold text-[#171717] sm:text-sm">
+                        Fast & Reliable Delivery
+                      </p>
+
+                      <p className="mt-1 text-[10px] leading-4 text-gray-500 sm:text-xs sm:leading-5">
+                        We deliver across India with secure
+                        packaging and reliable shipping.
+                      </p>
+
+                    </div>
 
                   </div>
 
@@ -321,9 +352,9 @@ function ProductDetails() {
 
               </div>
 
-            </div>
+            </Reveal>
 
-          </Reveal>
+          </div>
 
         </div>
 
