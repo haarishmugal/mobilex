@@ -162,24 +162,22 @@ function ProductCard({ product }) {
           ================================================= */}
 
           <button
-            type="button"
-            onClick={handleAddToCart}
-            className="group/cart mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#171717] py-3 text-[9px] font-bold uppercase tracking-wider text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#333333] hover:shadow-lg sm:mt-5 sm:gap-3 sm:py-3.5 sm:text-xs"
-          >
+  type="button"
+  onClick={handleAddToCart}
+  className="group/cart mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#171717] py-2 text-[8px] font-bold uppercase tracking-wide text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#333333] hover:shadow-lg sm:mt-5 sm:gap-3 sm:rounded-xl sm:py-3.5 sm:text-xs sm:tracking-wider"
+>
+  <span className="text-xs transition-transform duration-300 group-hover/cart:scale-110 sm:text-base">
+    🛒
+  </span>
 
-            <span className="text-sm transition-transform duration-300 group-hover/cart:scale-110 sm:text-base">
-              🛒
-            </span>
+  <span>
+    Add to Cart
+  </span>
 
-            <span>
-              Add to Cart
-            </span>
-
-            <span className="hidden translate-x-0 opacity-0 transition-all duration-300 group-hover/cart:translate-x-1 group-hover/cart:opacity-100 sm:inline">
-              →
-            </span>
-
-          </button>
+  <span className="hidden translate-x-0 opacity-0 transition-all duration-300 group-hover/cart:translate-x-1 group-hover/cart:opacity-100 sm:inline">
+    →
+  </span>
+</button>
 
         </div>
 
