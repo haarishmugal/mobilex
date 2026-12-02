@@ -1,13 +1,88 @@
 import { Link } from "react-router-dom";
 
 function Footer() {
-  return <footer className="border-t border-[#25313a] bg-[#17212b] text-white">
-    <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-3 lg:px-8">
-      <div><Link to="/" className="text-lg font-extrabold tracking-tight">MOBILE<span className="text-[#56bdc5]">X</span></Link><p className="mt-3 max-w-xs text-sm leading-6 text-slate-300">Everyday accessories for the devices you rely on.</p></div>
-      <div><h2 className="text-xs font-bold uppercase tracking-widest text-slate-300">Explore</h2><div className="mt-4 flex flex-col gap-3 text-sm text-slate-300"><a href="/#products" className="hover:text-white">Shop all</a><a href="/#categories" className="hover:text-white">Categories</a><a href="/#about" className="hover:text-white">How it works</a></div></div>
-      <div><h2 className="text-xs font-bold uppercase tracking-widest text-slate-300">Shopping</h2><div className="mt-4 flex flex-col gap-3 text-sm text-slate-300"><Link to="/cart" className="hover:text-white">Shopping cart</Link><Link to="/checkout" className="hover:text-white">Demo checkout</Link></div></div>
-    </div>
-    <div className="border-t border-white/10"><div className="mx-auto max-w-7xl px-4 py-4 text-xs text-slate-400 sm:px-6 lg:px-8">&#169; {new Date().getFullYear()} MobileX</div></div>
-  </footer>;
+  return (
+    <footer className="border-t border-[#25313a] bg-[#17212b] text-white">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+        <div>
+          <Link to="/" className="text-lg font-extrabold tracking-tight">
+            MOBILE<span className="text-[#56bdc5]">X</span>
+          </Link>
+          <p className="mt-3 max-w-xs text-sm leading-6 text-slate-300">
+            Everyday cases, chargers, cables, and audio gear built for modern
+            phones.
+          </p>
+        </div>
+
+        <div>
+          <h2 className="text-xs font-bold uppercase tracking-widest text-slate-400">
+            Explore
+          </h2>
+          <div className="mt-4 flex flex-col gap-3 text-sm text-slate-300">
+            <Link to="/#products" className="hover:text-white">
+              Shop all
+            </Link>
+            <Link to="/#categories" className="hover:text-white">
+              Categories
+            </Link>
+            <Link to="/#about" className="hover:text-white">
+              Why MobileX
+            </Link>
+          </div>
+        </div>
+
+        <div>
+          <h2 className="text-xs font-bold uppercase tracking-widest text-slate-400">
+            Popular Categories
+          </h2>
+          <div className="mt-4 flex flex-col gap-3 text-sm text-slate-300">
+            <Link to="/?category=Audio#products" className="hover:text-white">
+              Audio
+            </Link>
+            <Link to="/?category=Chargers#products" className="hover:text-white">
+              Chargers
+            </Link>
+            <Link to="/?category=Cases#products" className="hover:text-white">
+              Cases
+            </Link>
+            <Link
+              to="/?category=Power%20Banks#products"
+              className="hover:text-white"
+            >
+              Power Banks
+            </Link>
+          </div>
+        </div>
+
+        <div>
+          <h2 className="text-xs font-bold uppercase tracking-widest text-slate-400">
+            Shopping
+          </h2>
+          <div className="mt-4 flex flex-col gap-3 text-sm text-slate-300">
+            <Link to="/wishlist" className="hover:text-white">
+              Saved wishlist
+            </Link>
+            <Link to="/cart" className="hover:text-white">
+              Shopping cart
+            </Link>
+            <Link to="/checkout" className="hover:text-white">
+              Demo checkout
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-2 px-4 py-4 text-xs text-slate-400 sm:flex-row sm:px-6 lg:px-8">
+          <span>&#169; {new Date().getFullYear()} MobileX</span>
+          <span>
+            Demo storefront preview · Sample product data &amp; simulated
+            checkout
+          </span>
+        </div>
+      </div>
+    </footer>
+  );
 }
+
 export default Footer;
