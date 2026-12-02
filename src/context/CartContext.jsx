@@ -22,10 +22,11 @@ export function CartProvider({ children }) {
   // ==========================================
 
   useEffect(() => {
-    localStorage.setItem(
-      "mobileCart",
-      JSON.stringify(cartItems)
-    );
+    try {
+      localStorage.setItem("mobileCart", JSON.stringify(cartItems));
+    } catch (error) {
+      console.error("Could not save cart:", error);
+    }
   }, [cartItems]);
 
   // ==========================================
