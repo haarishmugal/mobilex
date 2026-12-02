@@ -18,7 +18,7 @@ const products = [
     price: 399,
     oldPrice: 599,
     image:
-      "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=600",
+      "https://images.unsplash.com/photo-1625842268584-8f3296236761?w=600",
     rating: 4.4,
     reviews: 95,
   },
