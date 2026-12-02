@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "../context/useCart.js";
-import Reveal from "./Reveal.jsx";
 
 const formatPrice = (value) => new Intl.NumberFormat("en-IN", {
   style: "currency",
@@ -16,10 +15,9 @@ function ProductCard({ product }) {
     ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100)
     : 0;
 
-  return <Reveal className="h-full">
-    <article className="group flex h-full flex-col overflow-hidden border border-[#e3e9ed] bg-white transition-shadow hover:shadow-lg">
+  return <article className="group flex h-full flex-col overflow-hidden border border-[#e3e9ed] bg-white">
       <Link to={`/product/${product.id}`} className="relative block overflow-hidden bg-[#edf2f4]" aria-label={`View ${product.name}`}>
-        <img src={product.image} alt={product.name} loading="lazy" className="aspect-square w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+        <img src={product.image} alt={product.name} loading="lazy" className="aspect-square w-full object-cover" />
         {discount > 0 && <span className="absolute left-3 top-3 bg-white px-2.5 py-1 text-[11px] font-bold text-[#087e8b]">Save {discount}%</span>}
       </Link>
       <div className="flex flex-1 flex-col p-3 sm:p-4">
@@ -30,8 +28,7 @@ function ProductCard({ product }) {
         <button type="button" onClick={() => { addToCart(product); setAdded(true); }} className="mt-3 min-h-10 w-full rounded-md bg-[#087e8b] px-3 text-xs font-bold text-white hover:bg-[#066b75] sm:text-sm">Add to cart</button>
         <p aria-live="polite" className="sr-only">{added ? `${product.name} added to cart.` : ""}</p>
       </div>
-    </article>
-  </Reveal>;
+  </article>;
 }
 
 export default ProductCard;

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "../context/useCart.js";
 
-const links = [["Shop", "/#products"], ["Categories", "/#categories"], ["Our story", "/#about"]];
+const links = [["Shop", "/#products"], ["Categories", "/#categories"], ["How it works", "/#about"]];
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);

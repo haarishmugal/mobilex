@@ -39,7 +39,7 @@ function ProductGrid() {
   return <section id="products" className="scroll-mt-24 bg-[#f8fafb] px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
     <div className="mx-auto max-w-7xl">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-        <div><p className="text-xs font-bold uppercase tracking-[.16em] text-[#087e8b]">The MobileX edit</p><h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#17212b] sm:text-4xl">Everyday essentials</h2><p className="mt-2 text-sm text-[#66737f]">Browse the products in our current collection.</p></div>
+        <div><p className="text-xs font-bold uppercase tracking-[.16em] text-[#087e8b]">MobileX products</p><h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#17212b] sm:text-4xl">Browse products</h2><p className="mt-2 text-sm text-[#66737f]">Search the catalog or narrow it by category.</p></div>
         <p className="text-sm text-[#66737f]" aria-live="polite">Showing {filteredProducts.length} {filteredProducts.length === 1 ? "product" : "products"}</p>
       </div>
 
@@ -49,7 +49,7 @@ function ProductGrid() {
         <select id="sort-products" value={sort} onChange={(event) => setSort(event.target.value)} className="h-11 rounded-md border border-[#dce4e8] bg-white px-3 text-sm font-semibold text-[#17212b]"><option value="default">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rating">Rating: high to low</option></select>
       </div>
 
-      <div className="mt-4 flex gap-2 overflow-x-auto pb-2" aria-label="Filter by category">
+      <div role="group" aria-label="Filter by category" className="mt-4 flex gap-2 overflow-x-auto pb-2">
         {categories.map((item) => <button key={item} type="button" onClick={() => chooseCategory(item)} aria-pressed={category === item} className={`min-h-10 shrink-0 rounded-md border px-3.5 py-2 text-xs font-semibold transition-colors ${category === item ? "border-[#087e8b] bg-[#087e8b] text-white" : "border-[#dce4e8] bg-white text-[#53616d] hover:border-[#087e8b]"}`}>{item}</button>)}
       </div>
 

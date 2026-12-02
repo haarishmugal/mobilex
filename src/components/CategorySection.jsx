@@ -16,7 +16,7 @@ function CategorySection() {
       </div>
       <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
         {categories.map(({ name, product, count }) => <Link key={name} to={`/?category=${encodeURIComponent(name)}#products`} className="group overflow-hidden border border-[#e3e9ed] bg-white transition-colors hover:border-[#087e8b] focus-visible:outline-offset-2">
-          <div className="overflow-hidden bg-[#edf2f4]"><img src={product.image} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]" /></div>
+          <div className="overflow-hidden bg-[#edf2f4]"><img src={product.image} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover" /></div>
           <div className="p-3 sm:p-4"><h3 className="text-sm font-bold text-[#17212b] group-hover:text-[#087e8b]">{name}</h3><p className="mt-1 text-xs text-[#66737f]">{count} {count === 1 ? "product" : "products"}</p></div>
         </Link>)}
       </div>
