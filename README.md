@@ -33,7 +33,17 @@ Vite prints the local development URL in the terminal.
 - Cart contents saved in this browser's `localStorage` under `mobileCart`.
 - Responsive checkout form with client-side field validation and a demo confirmation preview.
 
-The product catalog is maintained in `src/data/products.js`. Product images are loaded from Unsplash URLs, and the storefront requests its DM Sans and Manrope fonts from Google Fonts. These external assets require a network connection. Replace sample catalog data and image URLs with approved store content before launch.
+The product catalog is maintained in `src/data/products.js`. It currently contains sample names, prices, comparison prices, ratings, review counts, and Unsplash images. None are approved product claims or verified compatibility information. The storefront labels the collection as a preview. Product images and Google Fonts require a network connection.
+
+## Preparing the approved catalog
+
+Start with [`docs/product-catalog-intake.csv`](docs/product-catalog-intake.csv), one row per sellable variant (for example, each color or storage option). Add only details checked against an approved supplier/manufacturer source or MobileX-owned records. Keep a source reference for every listing and variant. Leave ratings and reviews blank unless MobileX has an approved, traceable review source; do not copy sample values.
+
+For cases and other device-specific accessories, record the exact phone brand, model name, and model identifier supported. Confirm fit against the manufacturer or supplier compatibility list and record the evidence. Do not infer compatibility from connector type, product name, or a similar phone model. For universal accessories, state the actual supported standard and requirements instead of listing phone models.
+
+Use original or licensed images that show the exact variant being sold. Provide a consistent neutral background, a clear front/primary view, back and side views, and close-ups of ports or details where relevant. Keep image paths or asset filenames in the intake sheet and check that each image matches its SKU and variant. Do not publish stock imagery as if it depicts the actual item.
+
+After the business approves the completed catalog and assets, replace the demo records in `src/data/products.js` and adapt storefront filters and product details to the verified fields. Contact, shipping, returns, and FAQ content should be added once the business has decided those policies. Analytics and live order, shipping/tax, and payment integrations belong in a later launch phase.
 
 ## Routes
 

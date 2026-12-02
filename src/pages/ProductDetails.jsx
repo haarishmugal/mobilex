@@ -33,6 +33,9 @@ function ProductDetails() {
   return <main className="bg-[#f8fafb] px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
     <div className="mx-auto max-w-6xl">
       <Link to="/#products" className="inline-flex min-h-10 items-center text-sm font-semibold text-[#087e8b] hover:underline">&#8592; Back to products</Link>
+      <aside className="mt-3 rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950" role="note">
+        <strong>Storefront preview:</strong> This listing uses sample product details and imagery. Price, ratings, and compatibility have not been approved or verified.
+      </aside>
       <article className="mt-3 grid overflow-hidden border border-[#e3e9ed] bg-white md:grid-cols-2">
         <div className="flex items-center justify-center bg-[#edf2f4] p-4 sm:p-8">
           <img src={product.image} alt={product.name} className="aspect-square w-full object-contain" />

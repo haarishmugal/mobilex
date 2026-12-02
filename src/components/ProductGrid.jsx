@@ -43,6 +43,10 @@ function ProductGrid() {
         <p className="text-sm text-[#66737f]" aria-live="polite">Showing {filteredProducts.length} {filteredProducts.length === 1 ? "product" : "products"}</p>
       </div>
 
+      <aside className="mt-5 rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-950" role="note">
+        <strong>Storefront preview:</strong> Product names, prices, ratings, and images below are sample data, not approved offers. Product compatibility has not been verified. Do not use this catalog to make a purchase decision.
+      </aside>
+
       <div className="mt-7 grid gap-3 rounded-lg border border-[#e3e9ed] bg-white p-3 sm:grid-cols-[1fr_auto] sm:p-4">
         <label className="flex min-w-0 items-center gap-2 rounded-md border border-[#dce4e8] px-3"><span className="text-xs font-semibold text-[#66737f]">Search</span><input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Name of an accessory" className="h-11 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-[#89949d]" /></label>
         <label className="sr-only" htmlFor="sort-products">Sort products</label>
