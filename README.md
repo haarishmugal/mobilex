@@ -29,9 +29,9 @@ Vite prints the local development URL in the terminal.
 
 - Home page with category links, product search, category filters, and price/rating sorting.
 - Product cards and detail pages with the catalog's listed prices and ratings.
-- Cart quantity controls, remove actions, and totals.
+- Browser-persisted cart with quantity controls, removal, subtotal, and visible discount/shipping/tax configuration states.
 - Cart contents saved in this browser's `localStorage` under `mobileCart`.
-- Responsive checkout form with client-side field validation and a demo confirmation preview.
+- Checkout route shows an order review preview. It does not collect customer details, create an order, calculate shipping/tax, or take payment.
 
 The product catalog is maintained in `src/data/products.js`. It currently contains sample names, prices, comparison prices, ratings, review counts, and Unsplash images. None are approved product claims or verified compatibility information. The storefront labels the collection as a preview. Product images and Google Fonts require a network connection.
 

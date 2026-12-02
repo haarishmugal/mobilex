@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "../context/useCart.js";
+import OrderSummary from "../components/OrderSummary.jsx";
 
 const formatPrice = (value) => new Intl.NumberFormat("en-IN", {
   style: "currency", currency: "INR", maximumFractionDigits: 0,
@@ -71,16 +72,7 @@ function Cart() {
           </article>)}
         </section>
 
-        <aside aria-labelledby="cart-summary-title" className="border border-[#e3e9ed] bg-white p-5 sm:p-6 lg:sticky lg:top-24">
-          <h2 id="cart-summary-title" className="text-xl font-extrabold text-[#17212b]">Order summary</h2>
-          <div className="mt-5 space-y-3 border-y border-[#e3e9ed] py-4 text-sm">
-            <div className="flex justify-between gap-4"><span className="text-[#66737f]">Subtotal</span><span className="font-semibold">{formatPrice(cartTotal)}</span></div>
-            <div className="flex justify-between gap-4"><span className="text-[#66737f]">Shipping</span><span className="text-right text-[#66737f]">Not calculated in this demo</span></div>
-          </div>
-          <div className="flex justify-between gap-4 py-4"><span className="font-bold">Total before shipping</span><span className="text-lg font-extrabold">{formatPrice(cartTotal)}</span></div>
-          <p className="mb-4 text-xs leading-5 text-[#66737f]">Demo checkout does not create an order, calculate shipping, or process payment.</p>
-          <Link to="/checkout" className="flex min-h-12 items-center justify-center rounded-md bg-[#087e8b] px-4 text-sm font-bold text-white hover:bg-[#066b75]">Continue to demo checkout</Link>
-        </aside>
+        <OrderSummary subtotal={cartTotal} checkoutHref="/checkout" checkoutLabel="Review demo cart" />
       </div>
     </div>
   </main>;
