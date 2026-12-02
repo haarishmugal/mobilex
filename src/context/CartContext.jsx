@@ -1,6 +1,5 @@
-import { createContext, useContext, useEffect, useState } from "react";
-
-const CartContext = createContext();
+import { useEffect, useState } from "react";
+import cartContext from "./cartContext.js";
 
 export function CartProvider({ children }) {
   // ==========================================
@@ -140,7 +139,7 @@ export function CartProvider({ children }) {
   // ==========================================
 
   return (
-    <CartContext.Provider
+    <cartContext.Provider
       value={{
         cartItems,
         addToCart,
@@ -153,14 +152,6 @@ export function CartProvider({ children }) {
       }}
     >
       {children}
-    </CartContext.Provider>
+    </cartContext.Provider>
   );
-}
-
-// ==========================================
-// CUSTOM HOOK
-// ==========================================
-
-export function useCart() {
-  return useContext(CartContext);
 }

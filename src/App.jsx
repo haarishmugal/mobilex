@@ -15,12 +15,12 @@ import { CartProvider } from "./context/CartContext.jsx";
 
 function Home() {
   return (
-    <>
+    <main>
       <Hero />
       <CategorySection />
       <ProductGrid />
       <WhyChooseUs />
-    </>
+    </main>
   );
 }
 
@@ -31,7 +31,7 @@ function App() {
       <Navbar />
 
       {/* ================= MAIN CONTENT ================= */}
-      <main className="pt-20">
+      <div>
         <Routes>
 
           {/* HOME */}
@@ -59,7 +59,7 @@ function App() {
           />
 
         </Routes>
-      </main>
+      </div>
 
       {/* ================= FOOTER ================= */}
       <Footer />
