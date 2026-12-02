@@ -3,8 +3,24 @@ import { Link } from "react-router-dom";
 import { useCart } from "../context/useCart.js";
 import { formatPrice, getDiscountPercent } from "../utils/formatPrice.js";
 
+function matchesDevice(product, deviceId) {
+  if (!deviceId || deviceId === "all") return false;
+  const text = (product.compatibility || []).join(" ").toLowerCase();
+  if (deviceId === "iphone") return text.includes("iphone");
+  if (deviceId === "magsafe") return text.includes("magsafe") || text.includes("qi2");
+  if (deviceId === "android") return text.includes("android") || text.includes("samsung");
+  if (deviceId === "usbc") return text.includes("usb-c") || text.includes("universal");
+  return false;
+}
+
 function ProductCard({ product }) {
-  const { addToCart, toggleWishlist, isWishlisted, openQuickView } = useCart();
+  const {
+    addToCart,
+    toggleWishlist,
+    isWishlisted,
+    openQuickView,
+    selectedDevice,
+  } = useCart();
   const [justAdded, setJustAdded] = useState(false);
   const timerRef = useRef(null);
 
@@ -17,6 +33,7 @@ function ProductCard({ product }) {
   const wishlisted = isWishlisted(product.id);
   const discount = getDiscountPercent(product.price, product.oldPrice);
   const defaultVariant = product.variants?.[0]?.label;
+  const isDeviceMatch = matchesDevice(product, selectedDevice);
 
   const handleAdd = () => {
     if (!product.inStock) return;
@@ -130,15 +147,22 @@ function ProductCard({ product }) {
           </Link>
         </h3>
 
-        <div
-          className="mt-2 flex items-center gap-1.5 text-xs"
-          aria-label={`${product.rating} out of 5 stars, ${product.reviews} reviews`}
-        >
-          <span className="text-amber-500" aria-hidden="true">
-            &#9733;
-          </span>
-          <span className="font-bold text-[#17212b]">{product.rating}</span>
-          <span className="text-[#66737f]">({product.reviews})</span>
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-1.5 text-xs">
+          <div
+            className="flex items-center gap-1.5"
+            aria-label={`${product.rating} out of 5 stars, ${product.reviews} reviews`}
+          >
+            <span className="text-amber-500" aria-hidden="true">
+              &#9733;
+            </span>
+            <span className="font-bold text-[#17212b]">{product.rating}</span>
+            <span className="text-[#66737f]">({product.reviews})</span>
+          </div>
+          {isDeviceMatch && (
+            <span className="rounded bg-[#eef8f9] px-1.5 py-0.5 text-[10px] font-bold text-[#087e8b]">
+              Fits device
+            </span>
+          )}
         </div>
 
         <div className="mt-3 flex flex-wrap items-baseline gap-2">

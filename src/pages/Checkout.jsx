@@ -2,10 +2,19 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "../context/useCart.js";
 import OrderSummary from "../components/OrderSummary.jsx";
+import { submitOrder } from "../services/orderService.js";
 import { formatPrice } from "../utils/formatPrice.js";
+import {
+  checkPincodeServiceability,
+  COD_HANDLING_FEE,
+} from "../utils/pricing.js";
+import { trackEvent } from "../utils/analytics.js";
+import { useDocumentTitle } from "../utils/seo.js";
 
 function Checkout() {
-  const { cartItems, cartTotal, estimatedTotal, clearCart } = useCart();
+  useDocumentTitle("Demo Checkout | MobileX", "Preview and submit a simulated MobileX order.");
+
+  const { cartItems, cartTotal, estimatedTotal, promoCode, clearCart } = useCart();
   const [form, setForm] = useState({
     fullName: "",
     email: "",
@@ -16,7 +25,15 @@ function Checkout() {
     paymentMethod: "upi",
   });
   const [errors, setErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
   const [submittedOrder, setSubmittedOrder] = useState(null);
+
+  const pinStatus = form.pincode.trim().length === 6
+    ? checkPincodeServiceability(form.pincode)
+    : null;
+
+  const codFee = form.paymentMethod === "cod" ? COD_HANDLING_FEE : 0;
+  const displayTotal = estimatedTotal + codFee;
 
   const handleChange = (field, value) => {
     setForm((prev) => ({ ...prev, [field]: value }));
@@ -32,26 +49,55 @@ function Checkout() {
     if (form.phone.trim().length < 7) next.phone = "Enter a valid phone number.";
     if (!form.address.trim()) next.address = "Enter a delivery address.";
     if (!form.city.trim()) next.city = "Enter your city.";
-    if (form.pincode.trim().length < 4) next.pincode = "Enter a postal/PIN code.";
+    const pinCheck = checkPincodeServiceability(form.pincode);
+    if (!pinCheck.valid) {
+      next.pincode = pinCheck.message;
+    } else if (form.paymentMethod === "cod" && !pinCheck.codAvailable) {
+      next.paymentMethod =
+        "Cash on Delivery is unavailable for this PIN code. Choose UPI or Card.";
+    }
     setErrors(next);
     return Object.keys(next).length === 0;
   };
 
-  const handleDemoSubmit = (event) => {
+  const handleDemoSubmit = async (event) => {
     event.preventDefault();
-    if (!validate()) return;
-    const orderRef = `MX-${Math.floor(100000 + Math.random() * 900000)}`;
-    setSubmittedOrder({
-      orderRef,
-      name: form.fullName,
-      email: form.email,
-      total: estimatedTotal,
-      itemCount: cartItems.reduce((sum, item) => sum + item.quantity, 0),
-    });
-    clearCart();
+    if (!validate() || submitting) return;
+
+    setSubmitting(true);
+    try {
+      const orderRecord = await submitOrder({
+        items: cartItems,
+        promoCode,
+        paymentMethod: form.paymentMethod,
+        customer: {
+          fullName: form.fullName.trim(),
+          email: form.email.trim(),
+          phone: form.phone.trim(),
+          address: form.address.trim(),
+          city: form.city.trim(),
+          pincode: form.pincode.trim(),
+        },
+      });
+
+      trackEvent("purchase_preview", {
+        order_ref: orderRecord.orderRef,
+        total: orderRecord.summary?.total || displayTotal,
+      });
+
+      setSubmittedOrder(orderRecord);
+      clearCart();
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (submittedOrder) {
+    const totalItems =
+      submittedOrder.summary?.verifiedItems?.reduce(
+        (sum, item) => sum + item.quantity,
+        0
+      ) || 0;
     return (
       <main className="min-h-[60vh] bg-[#f8fafb] px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-2xl rounded-2xl border border-[#e3e9ed] bg-white p-8 text-center shadow-2xs sm:p-12">
@@ -59,25 +105,39 @@ function Checkout() {
             &#10003;
           </div>
           <p className="mt-4 text-xs font-bold uppercase tracking-[.16em] text-[#087e8b]">
-            Demo order simulated
+            {submittedOrder.mode === "live-razorpay"
+              ? "Order initialized"
+              : "Demo order simulated"}
           </p>
           <h1 className="mt-2 text-3xl font-extrabold text-[#17212b]">
-            Order preview #{submittedOrder.orderRef}
+            Order #{submittedOrder.orderRef}
           </h1>
           <p className="mt-3 text-sm leading-6 text-[#53616d]">
-            Thanks, <strong>{submittedOrder.name}</strong>. This simulated
-            checkout preview recorded{" "}
-            <strong>{submittedOrder.itemCount}</strong>{" "}
-            {submittedOrder.itemCount === 1 ? "item" : "items"} totaling{" "}
-            <strong>{formatPrice(submittedOrder.total)}</strong>. No payment was
-            taken and no real order was sent.
+            Thanks, <strong>{submittedOrder.customer?.fullName}</strong>.
+            Recorded <strong>{totalItems}</strong>{" "}
+            {totalItems === 1 ? "item" : "items"} totaling{" "}
+            <strong>
+              {formatPrice(submittedOrder.summary?.total || displayTotal)}
+            </strong>{" "}
+            (includes {formatPrice(submittedOrder.summary?.includedGst || 0)}{" "}
+            GST). No payment was taken in preview mode.
           </p>
-          <Link
-            to="/#products"
-            className="mt-7 inline-flex min-h-11 items-center rounded-xl bg-[#087e8b] px-6 text-sm font-bold text-white hover:bg-[#066b75]"
-          >
-            Back to catalog
-          </Link>
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <Link
+              to={`/track-order?order=${encodeURIComponent(
+                submittedOrder.orderRef
+              )}`}
+              className="inline-flex min-h-11 items-center rounded-xl bg-[#087e8b] px-6 text-sm font-bold text-white hover:bg-[#066b75]"
+            >
+              Track this order
+            </Link>
+            <Link
+              to="/#products"
+              className="inline-flex min-h-11 items-center rounded-xl border border-[#dce4e8] px-6 text-sm font-bold text-[#17212b] hover:border-[#087e8b]"
+            >
+              Back to catalog
+            </Link>
+          </div>
         </div>
       </main>
     );
@@ -136,7 +196,8 @@ function Checkout() {
               role="note"
             >
               <strong>Preview only:</strong> Do not enter sensitive real payment
-              details. Submitting simulates an order confirmation locally.
+              details. Submitting saves a local preview order and generates a
+              trackable reference ID.
             </p>
 
             <div>
@@ -226,9 +287,10 @@ function Checkout() {
 
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-[#66737f]">
-                    PIN / Postal code
+                    PIN code (6 digits)
                     <input
                       type="text"
+                      maxLength={6}
                       value={form.pincode}
                       onChange={(e) => handleChange("pincode", e.target.value)}
                       placeholder="560001"
@@ -237,6 +299,15 @@ function Checkout() {
                   </label>
                   {errors.pincode && (
                     <p className="mt-1 text-xs text-red-600">{errors.pincode}</p>
+                  )}
+                  {!errors.pincode && pinStatus && (
+                    <p
+                      className={`mt-1 text-xs font-medium ${
+                        pinStatus.valid ? "text-emerald-700" : "text-red-600"
+                      }`}
+                    >
+                      {pinStatus.message}
+                    </p>
                   )}
                 </div>
               </div>
@@ -250,7 +321,7 @@ function Checkout() {
                 {[
                   ["upi", "UPI / QR"],
                   ["card", "Credit / Debit Card"],
-                  ["cod", "Cash on Delivery"],
+                  ["cod", `Cash on Delivery (+₹${COD_HANDLING_FEE})`],
                 ].map(([value, label]) => (
                   <label
                     key={value}
@@ -274,6 +345,11 @@ function Checkout() {
                   </label>
                 ))}
               </div>
+              {errors.paymentMethod && (
+                <p className="mt-2 text-xs text-red-600">
+                  {errors.paymentMethod}
+                </p>
+              )}
             </div>
 
             <div className="border-t border-[#e3e9ed] pt-5">
@@ -310,13 +386,19 @@ function Checkout() {
 
             <button
               type="submit"
-              className="flex min-h-12 w-full items-center justify-center rounded-xl bg-[#087e8b] px-5 text-sm font-bold text-white transition-colors hover:bg-[#066b75]"
+              disabled={submitting}
+              className="flex min-h-12 w-full items-center justify-center rounded-xl bg-[#087e8b] px-5 text-sm font-bold text-white transition-colors hover:bg-[#066b75] disabled:opacity-60"
             >
-              Place demo order ({formatPrice(estimatedTotal)})
+              {submitting
+                ? "Processing preview..."
+                : `Place demo order (${formatPrice(displayTotal)})`}
             </button>
           </form>
 
-          <OrderSummary subtotal={cartTotal} />
+          <OrderSummary
+            subtotal={cartTotal}
+            paymentMethod={form.paymentMethod}
+          />
         </div>
       </div>
     </main>

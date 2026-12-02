@@ -4,6 +4,9 @@ import { useCart } from "../context/useCart.js";
 import products from "../data/products.js";
 import ProductCard from "../components/ProductCard.jsx";
 import { formatPrice, getDiscountPercent } from "../utils/formatPrice.js";
+import { checkPincodeServiceability } from "../utils/pricing.js";
+import { trackEvent } from "../utils/analytics.js";
+import { useDocumentTitle } from "../utils/seo.js";
 
 function ProductDetailsView({ product }) {
   const {
@@ -14,20 +17,35 @@ function ProductDetailsView({ product }) {
     recordView,
   } = useCart();
 
-  const gallery =
-    product.images && product.images.length > 0
-      ? product.images
-      : [product.image];
+  useDocumentTitle(
+    `${product.name} | MobileX`,
+    product.description || `Shop ${product.name} in the MobileX catalog.`
+  );
+
+  const gallery = useMemo(
+    () =>
+      product.images && product.images.length > 0
+        ? product.images
+        : [product.image],
+    [product.images, product.image]
+  );
 
   const [selectedImage, setSelectedImage] = useState(() => gallery[0]);
   const [selectedVariant, setSelectedVariant] = useState(
     () => product.variants?.[0]?.label || "Standard"
   );
   const [announcement, setAnnouncement] = useState("");
+  const [pincode, setPincode] = useState("");
+  const [pinResult, setPinResult] = useState(null);
 
   useEffect(() => {
     recordView(product.id);
-  }, [product.id, recordView]);
+    trackEvent("view_item", {
+      item_id: product.id,
+      category: product.category,
+      price: product.price,
+    });
+  }, [product.id, product.category, product.price, recordView]);
 
   const relatedProducts = useMemo(() => {
     const sameCategory = products.filter(
@@ -50,14 +68,47 @@ function ProductDetailsView({ product }) {
   const discount = getDiscountPercent(product.price, product.oldPrice);
   const wishlisted = isWishlisted(product.id);
 
+  const jsonLd = useMemo(
+    () =>
+      JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Product",
+        name: product.name,
+        image: gallery,
+        description: product.description,
+        brand: {
+          "@type": "Brand",
+          name: product.brand || "MobileX",
+        },
+        offers: {
+          "@type": "Offer",
+          priceCurrency: "INR",
+          price: product.price,
+          availability: product.inStock
+            ? "https://schema.org/InStock"
+            : "https://schema.org/OutOfStock",
+        },
+      }),
+    [product, gallery]
+  );
+
   const handleAddToCart = () => {
     if (!product.inStock) return;
     addToCart(product, selectedVariant);
     setAnnouncement(`${product.name} (${selectedVariant}) added to cart.`);
   };
 
+  const handleCheckPincode = (event) => {
+    event.preventDefault();
+    setPinResult(checkPincodeServiceability(pincode));
+  };
+
   return (
     <main className="bg-[#f8fafb] px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd }}
+      />
       <div className="mx-auto max-w-6xl">
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm">
           <Link
@@ -265,8 +316,46 @@ function ProductDetailsView({ product }) {
               View cart
             </Link>
 
+            <form
+              onSubmit={handleCheckPincode}
+              className="mt-6 rounded-xl border border-[#e3e9ed] bg-[#f8fafb] p-3.5"
+            >
+              <label
+                htmlFor="pincode-check"
+                className="text-xs font-bold uppercase tracking-wider text-[#66737f]"
+              >
+                Check delivery estimate
+              </label>
+              <div className="mt-2 flex gap-2">
+                <input
+                  id="pincode-check"
+                  type="text"
+                  maxLength={6}
+                  value={pincode}
+                  onChange={(e) => setPincode(e.target.value)}
+                  placeholder="Enter 6-digit PIN (e.g. 560001)"
+                  className="h-9 min-w-0 flex-1 rounded-lg border border-[#dce4e8] bg-white px-3 text-xs outline-none focus:border-[#087e8b]"
+                />
+                <button
+                  type="submit"
+                  className="h-9 shrink-0 rounded-lg bg-[#17212b] px-3.5 text-xs font-bold text-white hover:bg-[#087e8b]"
+                >
+                  Check
+                </button>
+              </div>
+              {pinResult && (
+                <p
+                  className={`mt-2 text-xs font-medium ${
+                    pinResult.valid ? "text-emerald-700" : "text-red-600"
+                  }`}
+                >
+                  {pinResult.message}
+                </p>
+              )}
+            </form>
+
             {product.specs && (
-              <div className="mt-7 border-t border-[#e3e9ed] pt-5">
+              <div className="mt-6 border-t border-[#e3e9ed] pt-5">
                 <h2 className="text-xs font-bold uppercase tracking-wider text-[#66737f]">
                   Specifications (Preview)
                 </h2>

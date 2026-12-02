@@ -2,11 +2,13 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "../context/useCart.js";
 import { formatPrice } from "../utils/formatPrice.js";
+import { COD_HANDLING_FEE, GST_RATE } from "../utils/pricing.js";
 
 function OrderSummary({
   subtotal,
   checkoutHref,
   checkoutLabel = "Continue to checkout",
+  paymentMethod = "upi",
 }) {
   const {
     promoCode,
@@ -22,6 +24,10 @@ function OrderSummary({
 
   const [codeInput, setCodeInput] = useState("");
   const [feedback, setFeedback] = useState(null);
+
+  const codFee = subtotal > 0 && paymentMethod === "cod" ? COD_HANDLING_FEE : 0;
+  const finalTotal = estimatedTotal + codFee;
+  const includedGst = Math.round(finalTotal - finalTotal / (1 + GST_RATE));
 
   const handleApply = (event) => {
     event.preventDefault();
@@ -139,22 +145,30 @@ function OrderSummary({
             {shippingCost === 0 ? "Free" : formatPrice(shippingCost)}
           </dd>
         </div>
-        <div className="flex justify-between gap-4">
-          <dt className="text-[#66737f]">Tax</dt>
-          <dd className="text-right text-[#66737f]">Included (demo)</dd>
+        {codFee > 0 && (
+          <div className="flex justify-between gap-4">
+            <dt className="text-[#66737f]">COD handling fee</dt>
+            <dd className="text-right font-semibold text-[#17212b]">
+              {formatPrice(codFee)}
+            </dd>
+          </div>
+        )}
+        <div className="flex justify-between gap-4 text-xs">
+          <dt className="text-[#66737f]">Included GST (18%)</dt>
+          <dd className="text-right text-[#66737f]">{formatPrice(includedGst)}</dd>
         </div>
       </dl>
 
       <div className="flex items-baseline justify-between gap-4 py-4">
         <span className="font-bold text-[#17212b]">Estimated total</span>
         <span className="text-xl font-extrabold text-[#17212b]">
-          {formatPrice(estimatedTotal)}
+          {formatPrice(finalTotal)}
         </span>
       </div>
 
       <p className="mb-4 text-xs leading-5 text-[#66737f]">
-        Demo storefront calculation only. No live charges or external order
-        submissions occur.
+        Demo storefront calculation only. No live charges occur unless payment
+        gateway keys are configured.
       </p>
 
       {checkoutHref && (

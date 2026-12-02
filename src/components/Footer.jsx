@@ -16,26 +16,12 @@ function Footer() {
 
         <div>
           <h2 className="text-xs font-bold uppercase tracking-widest text-slate-400">
-            Explore
+            Shop
           </h2>
           <div className="mt-4 flex flex-col gap-3 text-sm text-slate-300">
             <Link to="/#products" className="hover:text-white">
-              Shop all
+              All products
             </Link>
-            <Link to="/#categories" className="hover:text-white">
-              Categories
-            </Link>
-            <Link to="/#about" className="hover:text-white">
-              Why MobileX
-            </Link>
-          </div>
-        </div>
-
-        <div>
-          <h2 className="text-xs font-bold uppercase tracking-widest text-slate-400">
-            Popular Categories
-          </h2>
-          <div className="mt-4 flex flex-col gap-3 text-sm text-slate-300">
             <Link to="/?category=Audio#products" className="hover:text-white">
               Audio
             </Link>
@@ -45,28 +31,45 @@ function Footer() {
             <Link to="/?category=Cases#products" className="hover:text-white">
               Cases
             </Link>
-            <Link
-              to="/?category=Power%20Banks#products"
-              className="hover:text-white"
-            >
-              Power Banks
-            </Link>
           </div>
         </div>
 
         <div>
           <h2 className="text-xs font-bold uppercase tracking-widest text-slate-400">
-            Shopping
+            Customer Care
           </h2>
           <div className="mt-4 flex flex-col gap-3 text-sm text-slate-300">
+            <Link to="/track-order" className="hover:text-white">
+              Track order
+            </Link>
+            <Link to="/support" className="hover:text-white">
+              Support &amp; contact
+            </Link>
             <Link to="/wishlist" className="hover:text-white">
               Saved wishlist
             </Link>
             <Link to="/cart" className="hover:text-white">
               Shopping cart
             </Link>
-            <Link to="/checkout" className="hover:text-white">
-              Demo checkout
+          </div>
+        </div>
+
+        <div>
+          <h2 className="text-xs font-bold uppercase tracking-widest text-slate-400">
+            Policies (Templates)
+          </h2>
+          <div className="mt-4 flex flex-col gap-3 text-sm text-slate-300">
+            <Link to="/shipping-returns" className="hover:text-white">
+              Shipping &amp; returns
+            </Link>
+            <Link to="/warranty" className="hover:text-white">
+              Warranty &amp; quality
+            </Link>
+            <Link to="/privacy" className="hover:text-white">
+              Privacy policy
+            </Link>
+            <Link to="/terms" className="hover:text-white">
+              Terms of service
             </Link>
           </div>
         </div>
@@ -76,8 +79,7 @@ function Footer() {
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-2 px-4 py-4 text-xs text-slate-400 sm:flex-row sm:px-6 lg:px-8">
           <span>&#169; {new Date().getFullYear()} MobileX</span>
           <span>
-            Demo storefront preview · Sample product data &amp; simulated
-            checkout
+            Demo storefront preview · Sample catalog &amp; simulated checkout
           </span>
         </div>
       </div>

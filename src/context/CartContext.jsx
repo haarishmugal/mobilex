@@ -1,23 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import cartContext from "./cartContext.js";
-
-const FREE_SHIPPING_THRESHOLD = 999;
-const STANDARD_SHIPPING_FEE = 79;
-
-const PROMO_RULES = {
-  MOBILE10: {
-    code: "MOBILE10",
-    label: "10% demo discount",
-    minSubtotal: 0,
-    computeDiscount: (subtotal) => Math.round(subtotal * 0.1),
-  },
-  SAVE150: {
-    code: "SAVE150",
-    label: "₹150 off orders ₹999+",
-    minSubtotal: 999,
-    computeDiscount: () => 150,
-  },
-};
+import products from "../data/products.js";
+import {
+  calculateOrderTotals,
+  FREE_SHIPPING_THRESHOLD,
+  validatePromoCode,
+} from "../utils/pricing.js";
+import { trackEvent } from "../utils/analytics.js";
 
 function loadJson(key, fallback) {
   try {
@@ -33,7 +22,8 @@ function normalizeCartItems(rawItems) {
   return rawItems
     .filter((item) => item && item.id != null)
     .map((item) => {
-      const variant = item.selectedVariant || item.variants?.[0]?.label || "Standard";
+      const variant =
+        item.selectedVariant || item.variants?.[0]?.label || "Standard";
       return {
         ...item,
         selectedVariant: variant,
@@ -54,6 +44,13 @@ export function CartProvider({ children }) {
   const [recentlyViewedIds, setRecentlyViewedIds] = useState(() => {
     const saved = loadJson("mobilexRecent", []);
     return Array.isArray(saved) ? saved : [];
+  });
+  const [selectedDevice, setSelectedDevice] = useState(() => {
+    try {
+      return localStorage.getItem("mobilexDevice") || "all";
+    } catch {
+      return "all";
+    }
   });
   const [promoCode, setPromoCode] = useState(() => {
     try {
@@ -91,6 +88,14 @@ export function CartProvider({ children }) {
       console.error("Could not save recent items:", error);
     }
   }, [recentlyViewedIds]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("mobilexDevice", selectedDevice);
+    } catch (error) {
+      console.error("Could not save selected device:", error);
+    }
+  }, [selectedDevice]);
 
   useEffect(() => {
     try {
@@ -146,9 +151,15 @@ export function CartProvider({ children }) {
         ];
       });
 
+      trackEvent("add_to_cart", {
+        item_id: product.id,
+        category: product.category,
+        price: product.price,
+      });
+
       if (options.openDrawer) {
         setIsDrawerOpen(true);
-      } else {
+      } else if (!options.silent) {
         showToast(`${product.name} (${variantLabel}) added to cart`);
       }
     },
@@ -197,7 +208,9 @@ export function CartProvider({ children }) {
       setWishlistIds((prev) => {
         const exists = prev.includes(id);
         showToast(
-          exists ? `${name} removed from wishlist` : `${name} saved to wishlist`,
+          exists
+            ? `${name} removed from wishlist`
+            : `${name} saved to wishlist`,
           exists ? "info" : "success"
         );
         return exists ? prev.filter((item) => item !== id) : [id, ...prev];
@@ -222,63 +235,27 @@ export function CartProvider({ children }) {
     [cartItems]
   );
 
-  const cartTotal = useMemo(
+  const totals = useMemo(
     () =>
-      cartItems.reduce((total, item) => total + item.price * item.quantity, 0),
-    [cartItems]
-  );
-
-  const activePromo = useMemo(() => {
-    if (!promoCode) return null;
-    const rule = PROMO_RULES[promoCode];
-    if (!rule || cartTotal < rule.minSubtotal) return null;
-    return rule;
-  }, [promoCode, cartTotal]);
-
-  const discountAmount = useMemo(() => {
-    if (!activePromo || cartTotal === 0) return 0;
-    return Math.min(cartTotal, activePromo.computeDiscount(cartTotal));
-  }, [activePromo, cartTotal]);
-
-  const discountedSubtotal = Math.max(0, cartTotal - discountAmount);
-
-  const shippingCost = useMemo(() => {
-    if (cartTotal === 0) return 0;
-    return discountedSubtotal >= FREE_SHIPPING_THRESHOLD
-      ? 0
-      : STANDARD_SHIPPING_FEE;
-  }, [cartTotal, discountedSubtotal]);
-
-  const estimatedTotal = discountedSubtotal + shippingCost;
-  const amountToFreeShipping = Math.max(
-    0,
-    FREE_SHIPPING_THRESHOLD - discountedSubtotal
+      calculateOrderTotals({
+        items: cartItems,
+        catalog: products,
+        promoCode,
+      }),
+    [cartItems, promoCode]
   );
 
   const applyPromoCode = useCallback(
     (rawCode) => {
-      const cleaned = rawCode.trim().toUpperCase();
-      if (!cleaned) {
-        return { ok: false, message: "Enter a demo promo code (try MOBILE10)." };
+      const result = validatePromoCode(rawCode, totals.subtotal);
+      if (!result.ok) {
+        return { ok: false, message: result.message };
       }
-      const rule = PROMO_RULES[cleaned];
-      if (!rule) {
-        return {
-          ok: false,
-          message: "Invalid code. Try MOBILE10 or SAVE150.",
-        };
-      }
-      if (cartTotal < rule.minSubtotal) {
-        return {
-          ok: false,
-          message: `${cleaned} requires a minimum subtotal of ₹${rule.minSubtotal}.`,
-        };
-      }
-      setPromoCode(cleaned);
-      showToast(`Promo ${cleaned} applied (${rule.label})`);
-      return { ok: true, message: `${cleaned} applied: ${rule.label}.` };
+      setPromoCode(result.code);
+      showToast(`Promo ${result.code} applied (${result.rule.label})`);
+      return { ok: true, message: result.message };
     },
-    [cartTotal, showToast]
+    [totals.subtotal, showToast]
   );
 
   const removePromoCode = useCallback(() => {
@@ -300,13 +277,15 @@ export function CartProvider({ children }) {
         decreaseQuantity,
         clearCart,
         cartCount,
-        cartTotal,
-        promoCode: activePromo ? activePromo.code : "",
-        promoLabel: activePromo ? activePromo.label : "",
-        discountAmount,
-        shippingCost,
-        estimatedTotal,
-        amountToFreeShipping,
+        cartTotal: totals.subtotal,
+        promoCode: totals.promoCode,
+        promoLabel: totals.promoLabel,
+        discountAmount: totals.discountAmount,
+        shippingCost: totals.shippingCost,
+        estimatedTotal: totals.total,
+        taxableValue: totals.taxableValue,
+        includedGst: totals.includedGst,
+        amountToFreeShipping: totals.amountToFreeShipping,
         freeShippingThreshold: FREE_SHIPPING_THRESHOLD,
         applyPromoCode,
         removePromoCode,
@@ -316,6 +295,8 @@ export function CartProvider({ children }) {
         isWishlisted,
         recentlyViewedIds,
         recordView,
+        selectedDevice,
+        setSelectedDevice,
         isDrawerOpen,
         openDrawer,
         closeDrawer,

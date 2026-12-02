@@ -1,6 +1,8 @@
 import { useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import products from "../data/products.js";
+import { useCart } from "../context/useCart.js";
+import DeviceSelector from "./DeviceSelector.jsx";
 import ProductCard from "./ProductCard.jsx";
 import Reveal from "./Reveal.jsx";
 
@@ -13,15 +15,17 @@ const PRICE_RANGES = [
 
 const COMPATIBILITY_FILTERS = [
   { id: "all", label: "All devices" },
-  { id: "iphone", label: "iPhone / MagSafe" },
-  { id: "android", label: "Android / Samsung" },
+  { id: "iphone", label: "iPhone 15 / 16" },
+  { id: "magsafe", label: "MagSafe" },
+  { id: "android", label: "Samsung / Android" },
   { id: "usbc", label: "Universal USB-C" },
 ];
 
 function matchesCompatibility(product, filterId) {
   if (filterId === "all") return true;
   const text = (product.compatibility || []).join(" ").toLowerCase();
-  if (filterId === "iphone") return text.includes("iphone") || text.includes("magsafe");
+  if (filterId === "iphone") return text.includes("iphone");
+  if (filterId === "magsafe") return text.includes("magsafe") || text.includes("qi2");
   if (filterId === "android") return text.includes("android") || text.includes("samsung");
   if (filterId === "usbc") return text.includes("usb-c") || text.includes("universal");
   return true;
@@ -36,6 +40,7 @@ function matchesPrice(price, rangeId) {
 
 function ProductGrid() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const { selectedDevice, setSelectedDevice } = useCart();
 
   const categories = useMemo(
     () => ["All", ...new Set(products.map((product) => product.category))],
@@ -47,7 +52,7 @@ function ProductGrid() {
   const search = searchParams.get("q") || "";
   const sort = searchParams.get("sort") || "default";
   const priceRange = searchParams.get("price") || "all";
-  const compat = searchParams.get("device") || "all";
+  const compat = searchParams.get("device") || selectedDevice || "all";
   const inStockOnly = searchParams.get("stock") === "1";
 
   const updateParam = (key, value, defaultValue = "") => {
@@ -60,7 +65,13 @@ function ProductGrid() {
     setSearchParams(next, { preventScrollReset: true, replace: true });
   };
 
+  const handleDeviceChange = (deviceId) => {
+    setSelectedDevice(deviceId);
+    updateParam("device", deviceId, "all");
+  };
+
   const resetFilters = () => {
+    setSelectedDevice("all");
     setSearchParams(new URLSearchParams(), { preventScrollReset: true, replace: true });
   };
 
@@ -135,7 +146,11 @@ function ProductGrid() {
           </div>
         </Reveal>
 
-        <div className="mt-7 grid gap-3 rounded-xl border border-[#e3e9ed] bg-white p-3.5 shadow-2xs sm:grid-cols-2 lg:grid-cols-[1fr_auto_auto_auto] lg:items-center lg:p-4">
+        <div className="mt-6">
+          <DeviceSelector onSelect={handleDeviceChange} />
+        </div>
+
+        <div className="mt-4 grid gap-3 rounded-xl border border-[#e3e9ed] bg-white p-3.5 shadow-2xs sm:grid-cols-2 lg:grid-cols-[1fr_auto_auto_auto] lg:items-center lg:p-4">
           <label className="flex min-w-0 items-center gap-2.5 rounded-lg border border-[#dce4e8] bg-[#f8fafb] px-3 focus-within:border-[#087e8b] focus-within:bg-white sm:col-span-2 lg:col-span-1">
             <svg
               aria-hidden="true"
@@ -176,7 +191,7 @@ function ProductGrid() {
             id="filter-device"
             aria-label="Filter by device compatibility"
             value={compat}
-            onChange={(event) => updateParam("device", event.target.value, "all")}
+            onChange={(event) => handleDeviceChange(event.target.value)}
             className="h-11 rounded-lg border border-[#dce4e8] bg-white px-3 text-sm font-semibold text-[#17212b]"
           >
             {COMPATIBILITY_FILTERS.map((item) => (

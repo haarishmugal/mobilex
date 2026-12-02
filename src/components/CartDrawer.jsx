@@ -1,6 +1,7 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "../context/useCart.js";
+import { getCartUpsells } from "../services/orderService.js";
 import { formatPrice } from "../utils/formatPrice.js";
 
 function CartDrawer() {
@@ -12,10 +13,13 @@ function CartDrawer() {
     cartTotal,
     amountToFreeShipping,
     freeShippingThreshold,
+    addToCart,
     increaseQuantity,
     decreaseQuantity,
     removeFromCart,
   } = useCart();
+
+  const upsells = useMemo(() => getCartUpsells(cartItems, 2), [cartItems]);
 
   useEffect(() => {
     if (!isDrawerOpen) return;
@@ -100,74 +104,117 @@ function CartDrawer() {
               </Link>
             </div>
           ) : (
-            <ul className="space-y-3">
-              {cartItems.map((item) => (
-                <li
-                  key={item.cartKey}
-                  className="flex gap-3 rounded-xl border border-[#e3e9ed] p-3"
-                >
-                  <Link
-                    to={`/product/${item.id}`}
-                    onClick={closeDrawer}
-                    className="h-18 w-18 shrink-0 overflow-hidden rounded-lg bg-[#edf2f4]"
+            <div className="space-y-6">
+              <ul className="space-y-3">
+                {cartItems.map((item) => (
+                  <li
+                    key={item.cartKey}
+                    className="flex gap-3 rounded-xl border border-[#e3e9ed] p-3"
                   >
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="h-full w-full object-cover"
-                    />
-                  </Link>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-start justify-between gap-2">
-                      <Link
-                        to={`/product/${item.id}`}
-                        onClick={closeDrawer}
-                        className="line-clamp-1 text-sm font-bold text-[#17212b] hover:text-[#087e8b]"
-                      >
-                        {item.name}
-                      </Link>
-                      <button
-                        type="button"
-                        onClick={() => removeFromCart(item.cartKey)}
-                        aria-label={`Remove ${item.name}`}
-                        className="text-xs font-semibold text-[#66737f] hover:text-red-600"
-                      >
-                        Remove
-                      </button>
-                    </div>
-                    <p className="mt-0.5 text-xs text-[#66737f]">
-                      {item.selectedVariant}
-                    </p>
-                    <div className="mt-2 flex items-center justify-between">
-                      <div className="inline-flex h-8 items-center rounded-lg border border-[#dce4e8]">
+                    <Link
+                      to={`/product/${item.id}`}
+                      onClick={closeDrawer}
+                      className="h-18 w-18 shrink-0 overflow-hidden rounded-lg bg-[#edf2f4]"
+                    >
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        className="h-full w-full object-cover"
+                      />
+                    </Link>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-start justify-between gap-2">
+                        <Link
+                          to={`/product/${item.id}`}
+                          onClick={closeDrawer}
+                          className="line-clamp-1 text-sm font-bold text-[#17212b] hover:text-[#087e8b]"
+                        >
+                          {item.name}
+                        </Link>
                         <button
                           type="button"
-                          onClick={() => decreaseQuantity(item.cartKey)}
-                          aria-label={`Decrease ${item.name} quantity`}
-                          className="h-8 w-8 text-sm font-bold hover:bg-[#f3f7f8]"
+                          onClick={() => removeFromCart(item.cartKey)}
+                          aria-label={`Remove ${item.name}`}
+                          className="text-xs font-semibold text-[#66737f] hover:text-red-600"
                         >
-                          &#8722;
-                        </button>
-                        <span className="min-w-7 text-center text-xs font-bold">
-                          {item.quantity}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => increaseQuantity(item.cartKey)}
-                          aria-label={`Increase ${item.name} quantity`}
-                          className="h-8 w-8 text-sm font-bold hover:bg-[#f3f7f8]"
-                        >
-                          +
+                          Remove
                         </button>
                       </div>
-                      <p className="text-sm font-extrabold text-[#17212b]">
-                        {formatPrice(item.price * item.quantity)}
+                      <p className="mt-0.5 text-xs text-[#66737f]">
+                        {item.selectedVariant}
                       </p>
+                      <div className="mt-2 flex items-center justify-between">
+                        <div className="inline-flex h-8 items-center rounded-lg border border-[#dce4e8]">
+                          <button
+                            type="button"
+                            onClick={() => decreaseQuantity(item.cartKey)}
+                            aria-label={`Decrease ${item.name} quantity`}
+                            className="h-8 w-8 text-sm font-bold hover:bg-[#f3f7f8]"
+                          >
+                            &#8722;
+                          </button>
+                          <span className="min-w-7 text-center text-xs font-bold">
+                            {item.quantity}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => increaseQuantity(item.cartKey)}
+                            aria-label={`Increase ${item.name} quantity`}
+                            className="h-8 w-8 text-sm font-bold hover:bg-[#f3f7f8]"
+                          >
+                            +
+                          </button>
+                        </div>
+                        <p className="text-sm font-extrabold text-[#17212b]">
+                          {formatPrice(item.price * item.quantity)}
+                        </p>
+                      </div>
                     </div>
+                  </li>
+                ))}
+              </ul>
+
+              {upsells.length > 0 && (
+                <div className="rounded-xl border border-[#e3e9ed] bg-[#f8fafb] p-3.5">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-[#087e8b]">
+                    Frequently paired with
+                  </p>
+                  <div className="mt-2.5 space-y-2.5">
+                    {upsells.map((rec) => (
+                      <div
+                        key={rec.id}
+                        className="flex items-center gap-2.5 rounded-lg bg-white p-2 border border-[#e3e9ed]"
+                      >
+                        <img
+                          src={rec.image}
+                          alt={rec.name}
+                          className="h-11 w-11 shrink-0 rounded-md object-cover"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-xs font-bold text-[#17212b]">
+                            {rec.name}
+                          </p>
+                          <p className="text-xs font-semibold text-[#66737f]">
+                            {formatPrice(rec.price)}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            addToCart(rec, rec.variants?.[0]?.label, {
+                              silent: true,
+                            })
+                          }
+                          className="shrink-0 rounded-lg bg-[#eef8f9] px-2.5 py-1.5 text-xs font-bold text-[#087e8b] hover:bg-[#087e8b] hover:text-white"
+                        >
+                          + Add
+                        </button>
+                      </div>
+                    ))}
                   </div>
-                </li>
-              ))}
-            </ul>
+                </div>
+              )}
+            </div>
           )}
         </div>
 

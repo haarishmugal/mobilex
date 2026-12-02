@@ -5,7 +5,8 @@ import { useCart } from "../context/useCart.js";
 const navLinks = [
   ["Shop", "/#products"],
   ["Categories", "/#categories"],
-  ["How it works", "/#about"],
+  ["Track Order", "/track-order"],
+  ["Support", "/support"],
 ];
 
 function Navbar() {
